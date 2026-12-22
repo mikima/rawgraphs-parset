@@ -8,7 +8,7 @@ export const metadata = {
   icon,
   categories: ['correlations', 'proportions'],
   description:
-    'Shows how two or more categorical dimensions relate to each other. Each dimension is drawn as a row of stacked bars (one per category, sized by frequency), and ribbons flow between adjacent rows showing how records split across categories. Built on top of the d3-parsets layout (https://github.com/mikima/d3-parsets).',
-  code: 'https://github.com/mikima/d3-parsets',
+    'Shows how two or more categorical dimensions relate to each other. Each dimension is drawn as a row of stacked bars (one per category, sized by frequency), and ribbons flow between adjacent rows showing how records split across categories. Built on top of the d3-parsets layout (https://github.com/jasondavies/d3-parsets).',
+  code: 'https://github.com/mikima/rawgraphs-parset',
   tutorial: 'https://rawgraphs.io/learning/',
 }

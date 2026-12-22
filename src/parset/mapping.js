@@ -10,9 +10,8 @@ export const mapData = function (data, mapping, dataTypes, dimensions) {
     setColumns.forEach((col) => {
       row[col] = d[col]
     })
-    // internal keys (prefixed to avoid clashing with a column named "value"/"root")
+    // internal keys (prefixed to avoid clashing with a column named "value")
     row.__value = sizeColumn ? Number(d[sizeColumn]) || 0 : 1
-    row.__root = d[setColumns[0]]
     return row
   })
 }

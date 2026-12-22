@@ -6,8 +6,21 @@ import commonjs from '@rollup/plugin-commonjs'
 import resolve from '@rollup/plugin-node-resolve'
 import image from '@rollup/plugin-image'
 import { string } from 'rollup-plugin-string'
+import { readFileSync } from 'fs'
 import { rawGraphCss } from './bundler/rollupPluginRAWGraphCss'
 import pkg from './package.json'
+
+// The umd bundle includes third-party code (d3-parsets, d3-format) whose
+// licenses require their notices to travel with the bundle: embed them as a
+// "/*!" comment, which terser keeps.
+const umdBanner = [
+  `/*! ${pkg.name} ${pkg.version} | ${pkg.license}`,
+  ...readFileSync('./THIRD_PARTY_LICENSES.txt', 'utf8')
+    .trim()
+    .split('\n')
+    .map((line) => (' * ' + line).trimEnd()),
+  ' */',
+].join('\n')
 
 const vendors = []
   // Make all external dependencies to be exclude from rollup
@@ -39,6 +52,7 @@ export default ['esm', 'cjs', 'umd'].map((format) => ({
       exports: 'named',
       name: 'myAwsesomeCharts',
       format,
+      banner: format === 'umd' ? umdBanner : undefined,
       globals: {
         '@rawgraphs/rawgraphs-core': 'rawgraphsCore',
         d3: 'd3',
@@ -66,12 +80,5 @@ export default ['esm', 'cjs', 'umd'].map((format) => ({
       include: '**/*.css',
       exclude: '**/*.raw.css',
     }),
-  ].concat(
-    format === 'umd'
-      ? [
-          resolve(),
-          terser()
-        ]
-      : []
-  ),
+  ].concat(format === 'umd' ? [resolve(), terser()] : []),
 }))

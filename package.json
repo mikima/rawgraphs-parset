@@ -18,7 +18,8 @@
   "dependencies": {
     "css": "^3.0.0",
     "d3": "^6.5.0",
-    "d3-parsets": "^2.0.0"
+    "d3-link-area": "^0.1.0",
+    "d3-parsets": "^3.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.10.5",
@@ -30,7 +31,7 @@
     "@rollup/plugin-babel": "^5.1.0",
     "@rollup/plugin-commonjs": "^14.0.0",
     "@rollup/plugin-image": "^2.0.5",
-    "@rollup/plugin-node-resolve": "^8.4.0",
+    "@rollup/plugin-node-resolve": "^13.3.0",
     "@rollup/plugin-replace": "^4.0.0",
     "babel-loader": "^8.2.3",
     "babel-plugin-macros": "^2.8.0",

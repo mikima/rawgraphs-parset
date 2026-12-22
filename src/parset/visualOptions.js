@@ -52,6 +52,7 @@ export const visualOptions = {
     type: 'number',
     label: 'Bars thickness',
     default: 10,
+    min: 0,
     group: 'chart',
   },
 
@@ -86,6 +87,7 @@ export const visualOptions = {
     group: 'chart',
     options: [
       { label: 'Ribbon (filled)', value: 'ribbon' },
+      { label: 'Area (constant thickness)', value: 'area' },
       { label: 'Line (stroked centerline)', value: 'line' },
     ],
     default: 'ribbon',
@@ -114,10 +116,20 @@ export const visualOptions = {
     group: 'chart',
   },
 
+  colorBy: {
+    type: 'number',
+    label: 'Color by set (number)',
+    default: 1,
+    min: 1,
+    step: 1,
+    group: 'colors',
+  },
+
   colorScale: {
     type: 'colorScale',
-    label: 'Color scale (by first set)',
-    dimension: '__root',
+    label: 'Color scale',
+    // categories of the set chosen in "colorBy" (see colorDomain in render.js)
+    domain: 'colorDomain',
     default: {
       scaleType: 'ordinal',
       interpolator: 'interpolateSpectral',
